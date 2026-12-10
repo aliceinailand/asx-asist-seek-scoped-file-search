@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+HERE="$(CDPATH= cd -- "$(dirname -- "$(readlink -f -- "$0")")" && pwd)"
+cd "$HERE"
+
+if [[ -f "$HERE/app.py" ]]; then
+  TARGET="$HERE/app.py"
+else
+  TARGET="$HERE/run_from_pyc.py"
+fi
+
+if command -v uv >/dev/null 2>&1; then
+  exec uv run --no-project --python 3.12 --with tkinterdnd2 -- python "$TARGET" "$@"
+fi
+exec /usr/bin/python3.12 "$TARGET" "$@"

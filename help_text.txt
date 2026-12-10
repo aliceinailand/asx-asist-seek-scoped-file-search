@@ -1,0 +1,49 @@
+Alison Scorpion Index Search Tool - Seek Scoped File Search
+ASISTS Help
+
+CHANGELOG
+2026-12-10
+- Renamed the visible application header, window title, Help and Settings dialogs to ASISTS.
+- Added About immediately to the right of Help. About explains scoped indexing and credits Catfish File Search as inspiration.
+- Updated the desktop entry and installer for the new name and a portable installation path.
+- Kept the selected-folder scope, saved index, search syntax, and result actions.
+
+HOW TO USE ASISTS
+
+ASISTS is an include-only file search tool. It searches only the folders listed under INCLUDE ONLY.
+
+START HERE
+1. Open Settings. Click Add folder and choose the folders you want included. ASISTS counts the files in the new scope in the background and then shows the total and per-folder counts. The date range is in Settings too. 0 means all time.
+2. Type a search. Click Instructions under the search box for the syntax. Press Enter in the box, or click Search. A compatible saved index is searchable while an automatic refresh runs in the background. The search button says Stop while a search runs. Click Stop or press Enter to end it. Clear empties the query and the result rows. The results table stays on screen.
+3. Automatic mode checks the selected folders at startup and indexes only additions or changes. Removed paths are pruned. Click Update index to reconcile manually after changing scope or content indexing.
+
+DUPLICATE SEARCH
+Duplicate searches use the optional third-party `jdupes` command and do not need the ASISTS index:
+  dupe|
+  dupes *
+  dupes *.*
+  dupes *.pdf|*.docx|*.txt|*.jpg|*.png|*.xlsx|*.csv|*.doc|*.pptx|*.zip|*.mp4|*.mp3
+Patterns are filename globs. ASISTS runs jdupes only against the folders under INCLUDE ONLY, never through a shell, and only displays duplicate sets with at least two matching files. While the button says Stop, click it or press Enter in the box to end the active duplicate scan. If jdupes is not installed, install it with your Linux distribution's package manager.
+
+INCLUDE ONLY
+The folder list is on the Settings page. Your home folder is not searched unless you explicitly add it. Missing folders stay visible until you remove them. Automatic mode reconciles the saved index against the current included folders; manual mode continues using the saved scope until **Update index**.
+
+THE INDEX
+The index keeps filenames, folder names, paths, and extracted text separate. Automatic refresh skips unchanged file content, adds or updates changed files, and removes missing paths. Searches use the previous complete snapshot while refresh runs. **Update index** reconciles the snapshot now. Stopping an update keeps the previous completed index. Supported extracted-content formats include TXT, MD, JSON, CSV, TSV, LOG, PDF, and DOCX.
+
+SEARCH SEPARATORS
+Spaces (including nonbreaking spaces), underscores, and hyphens are equivalent in ordinary text terms. For example, `hello world`, `hello_world`, and `hello-world` find the same indexed filename or content spelling. Wildcard syntax keeps its normal behavior.
+
+SEARCH BASICS
+Search terms are case-insensitive. Positive terms come first. Commas mean OR. The pipe is optional and only separates parts of the command:
+  pdf,txt
+  pdf|txt|docx
+
+These all mean the same thing:
+  james - lucille
+  james -lucille
+  james | - lucille
+  james | -lucille
+
+Exclude terms with a leading minus. Multiple exclusions are allowed:
+  pdf,txt - jpg,gif

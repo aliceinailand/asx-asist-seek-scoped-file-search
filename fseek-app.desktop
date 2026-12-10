@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Alison Scorpion Index Search Tool - Seek Scoped File Search
+Comment=Search only the folders you include
+Exec=fseek-app
+Icon=fseek-icon
+Terminal=false
+Categories=Utility;FileTools;
+StartupNotify=true
